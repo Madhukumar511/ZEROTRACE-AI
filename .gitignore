@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & tests
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded binaries & model weights (recreated via scripts/setup_llamacpp.py)
+bin/llama_cpp/
+models/
+*.gguf
+*.exe
+*.dll
+
+# Transient benchmark runtime files
+results/benchmark_live.log
+results/benchmark_status.json
+results/benchmark.lock
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

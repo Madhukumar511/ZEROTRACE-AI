@@ -1,0 +1,17 @@
+============================================================================================
+ZEROTRACE — ENVIRONMENT VERIFICATION REPORT (GATE A)
+Timestamp (UTC): 2026-11-20T11:22:09.100560+00:00 | OS: Windows-10-10.0.26300-SP0
+============================================================================================
+CHECK                          | STATUS | DETAIL
+--------------------------------------------------------------------------------------------
+Python 3.11 x64                | PASS   | Python 3.11.1 (64-bit) at C:\Users\likei\OneDrive\Desktop\Goated projects\Zerotrace\.venv\Scripts\python.exe
+nvidia-smi & Driver            | PASS   | NVIDIA GeForce RTX 4050 Laptop GPU, 596.49, 6141 MiB | | NVIDIA-SMI 596.49                 Driver Version: 596.49         CUDA Version: 13.2     |
+PyTorch & CUDA                 | PASS   | torch 2.11.0+cu128, cuda_compiled=12.8, device='NVIDIA GeForce RTX 4050 Laptop GPU' (6.00 GB)
+Hybrid-Graphics GPU Routing    | PASS   | Active cuda:0 matmul executed on 'NVIDIA GeForce RTX 4050 Laptop GPU'
+bitsandbytes 4-bit NF4         | PASS   | bitsandbytes 0.50.2 Linear4bit(nf4) CUDA forward OK -> shape=(2, 64), dtype=torch.float16
+NVML Power & Energy            | PASS   | NVIDIA GeForce RTX 4050 Laptop GPU | Power=13.32 W | Counter=SUPPORTED (0.5s delta=9.932 J) | EnforcedLimit=80.0 W | Temp=50C | FreeVRAM=5.66 GB
+Disk & Free VRAM               | PASS   | Disk free=114.07 GB (need >=4 GB), VRAM=5.66/6.00 GB free
+Windows Power & AC State       | WARN   | Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced) | Battery=2:78% (Power scheme is Balanced (recommend Best Performance for final runs))
+                               | FIX    | Plug in AC adapter and set Windows Power Mode to Best Performance before final runs.
+============================================================================================
+GATE A RESULT: PASS

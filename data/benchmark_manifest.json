@@ -1,0 +1,28 @@
+{
+  "created_at_utc": "2026-11-20T11:23:51.931725+00:00",
+  "source_meta": {
+    "source": "EdinburghNLP/xsum",
+    "revision": "7d4d486c2f8ef850b1a11aead99b894ff3dd7da9",
+    "split": "test"
+  },
+  "tokenizer_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 42,
+  "min_input_tokens": 150,
+  "max_input_tokens": 500,
+  "total_raw_rows": 11334,
+  "total_filtered_rows": 5896,
+  "sampled_rows": 100,
+  "output_csv": "C:\\Users\\likei\\OneDrive\\Desktop\\Goated projects\\Zerotrace\\data\\benchmark.csv",
+  "csv_sha256": "55570ff9902b1aab98771643302e0c2d58965be81915be3c62e7b75e1a3495c3",
+  "input_token_stats": {
+    "min": 150,
+    "max": 498,
+    "mean": 313.0
+  },
+  "ref_token_stats": {
+    "min": 13,
+    "max": 38,
+    "mean": 25.93
+  }
+}

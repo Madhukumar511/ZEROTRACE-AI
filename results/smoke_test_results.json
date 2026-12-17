@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2026-11-20T11:28:40.421049+00:00",
+  "gate_b_pass": true,
+  "vram_reduced_in_nf4": true,
+  "fp16": {
+    "config_name": "fp16",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dataset_sha256": "55570ff9902b1aab98771643302e0c2d58965be81915be3c62e7b75e1a3495c3",
+    "outputs": [
+      {
+        "input_id": "39789511",
+        "reference_summary": "Journalists at Fairfax Media, one of Australia's largest publishers, have gone on strike for a week to protest against massive job cuts.",
+        "generated_summary": "Media company Fairfax is cutting 125 editorial jobs to absorb declining revenues, prompting a staff strike and criticism from the Australian Media Entertainment and Arts Alliance.",
+        "input_tokens": 353,
+        "output_tokens": 32,
+        "latency_s": 2.3068,
+        "decode_tokens_per_s": 13.92,
+        "is_empty": false,
+        "status": "COMPLETED",
+        "error_message": ""
+      },
+      {
+        "input_id": "31037234",
+        "reference_summary": "Crossrail workers have made their latest breakthrough by tunnelling under the City of London.",
+        "generated_summary": "The \u00a314.8bn Crossrail project's 1,000-tonne boring machine, named Elizabeth, has broken into the eastern end of Liverpool Street Crossrail station and is on the \"final countdown\" to link all the tunnels.",
+        "input_tokens": 317,
+        "output_tokens": 52,
+        "latency_s": 1.6507,
+        "decode_tokens_per_s": 31.52,
+        "is_empty": false,
+        "status": "COMPLETED",
+        "error_message": ""
+      },
+      {
+        "input_id": "19725264",
+        "reference_summary": "Former News International boss Rebekah Brooks and ex-Downing Street communications chief Andy Coulson have learned their trial over phone-hacking claims will take place next September.",
+        "generated_summary": "Seven former News of the World staff members, including Stuart Kuttner and Greg Miskiw, are facing trial for conspiracy to unlawfully intercept voicemails, with a 9 September 2013 trial date set.",
+        "input_tokens": 405,
+        "output_tokens": 48,
+        "latency_s": 1.525,
+        "decode_tokens_per_s": 31.5,
+        "is_empty": false,
+        "status": "COMPLETED",
+        "error_message": ""
+      }
+    ],
+    "deterministic_repeat_match": true,
+    "peak_vram_allocated_mb": 2998.59619140625,
+    "peak_vram_reserved_mb": 3010.0,
+    "nvml_mem_used_mb": 3331.59375
+  },
+  "nf4": {
+    "config_name": "nf4",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dataset_sha256": "55570ff9902b1aab98771643302e0c2d58965be81915be3c62e7b75e1a3495c3",
+    "outputs": [
+      {
+        "input_id": "39789511",
+        "reference_summary": "Journalists at Fairfax Media, one of Australia's largest publishers, have gone on strike for a week to protest against massive job cuts.",
+        "generated_summary": "Fairfax Media, the main rival to Rupert Murdoch's News Corp Australia, announced plans to cut 125 editorial jobs, a quarter of its newsroom, in response to declining revenues.",
+        "input_tokens": 353,
+        "output_tokens": 40,
+        "latency_s": 2.5273,
+        "decode_tokens_per_s": 15.84,
+        "is_empty": false,
+        "status": "COMPLETED",
+        "error_message": ""
+      },
+      {
+        "input_id": "31037234",
+        "reference_summary": "Crossrail workers have made their latest breakthrough by tunnelling under the City of London.",
+        "generated_summary": "The \u00a314.8bn Crossrail project's Elizabeth machine has broken into Liverpool Street Crossrail station, with high-speed trains running from Reading to Abbey Wood and Shenfield in Essex by 2018.",
+        "input_tokens": 317,
+        "output_tokens": 45,
+        "latency_s": 2.1973,
+        "decode_tokens_per_s": 20.49,
+        "is_empty": false,
+        "status": "COMPLETED",
+        "error_message": ""
+      },
+      {
+        "input_id": "19725264",
+        "reference_summary": "Former News International boss Rebekah Brooks and ex-Downing Street communications chief Andy Coulson have learned their trial over phone-hacking claims will take place next September.",
+        "generated_summary": "Seven former News of the World staff members, including ex-managing editor Stuart Kuttner, are facing trial for conspiracy to unlawfully intercept voicemails, with a 9 September 2013 date set for a general conspiracy charge and specific person charges.",
+        "input_tokens": 405,
+        "output_tokens": 55,
+        "latency_s": 2.3981,
+        "decode_tokens_per_s": 22.94,
+        "is_empty": false,
+        "status": "COMPLETED",
+        "error_message": ""
+      }
+    ],
+    "deterministic_repeat_match": true,
+    "peak_vram_allocated_mb": 1169.7041015625,
+    "peak_vram_reserved_mb": 1192.0,
+    "nvml_mem_used_mb": 1519.59375
+  }
+}

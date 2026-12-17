@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-11-20T11:22:09.100560+00:00",
+  "os": "Windows-10-10.0.26300-SP0",
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "name": "Python 3.11 x64",
+      "status": "PASS",
+      "detail": "Python 3.11.1 (64-bit) at C:\\Users\\likei\\OneDrive\\Desktop\\Goated projects\\Zerotrace\\.venv\\Scripts\\python.exe",
+      "fix": ""
+    },
+    {
+      "name": "nvidia-smi & Driver",
+      "status": "PASS",
+      "detail": "NVIDIA GeForce RTX 4050 Laptop GPU, 596.49, 6141 MiB | | NVIDIA-SMI 596.49                 Driver Version: 596.49         CUDA Version: 13.2     |",
+      "fix": ""
+    },
+    {
+      "name": "PyTorch & CUDA",
+      "status": "PASS",
+      "detail": "torch 2.11.0+cu128, cuda_compiled=12.8, device='NVIDIA GeForce RTX 4050 Laptop GPU' (6.00 GB)",
+      "fix": ""
+    },
+    {
+      "name": "Hybrid-Graphics GPU Routing",
+      "status": "PASS",
+      "detail": "Active cuda:0 matmul executed on 'NVIDIA GeForce RTX 4050 Laptop GPU'",
+      "fix": ""
+    },
+    {
+      "name": "bitsandbytes 4-bit NF4",
+      "status": "PASS",
+      "detail": "bitsandbytes 0.50.2 Linear4bit(nf4) CUDA forward OK -> shape=(2, 64), dtype=torch.float16",
+      "fix": ""
+    },
+    {
+      "name": "NVML Power & Energy",
+      "status": "PASS",
+      "detail": "NVIDIA GeForce RTX 4050 Laptop GPU | Power=13.32 W | Counter=SUPPORTED (0.5s delta=9.932 J) | EnforcedLimit=80.0 W | Temp=50C | FreeVRAM=5.66 GB",
+      "fix": ""
+    },
+    {
+      "name": "Disk & Free VRAM",
+      "status": "PASS",
+      "detail": "Disk free=114.07 GB (need >=4 GB), VRAM=5.66/6.00 GB free",
+      "fix": ""
+    },
+    {
+      "name": "Windows Power & AC State",
+      "status": "WARN",
+      "detail": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced) | Battery=2:78% (Power scheme is Balanced (recommend Best Performance for final runs))",
+      "fix": "Plug in AC adapter and set Windows Power Mode to Best Performance before final runs."
+    }
+  ]
+}
