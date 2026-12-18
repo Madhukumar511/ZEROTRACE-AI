@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEROTRACE — LLM Energy Optimisation Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-eyebrow">MIDNIGHT LAB · v3</div>
+        <div class="brand-title">ZEROTRACE</div>
+        <div class="brand-subtitle">GPU Energy &amp; Quantisation Bench</div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-list" aria-label="Dashboard Navigation">
+        <button class="nav-item active" data-page="overview">
+          <span class="nav-glyph">◈</span>
+          <span class="nav-label">Overview</span>
+          <span class="nav-badge">Pareto</span>
+        </button>
+        <button class="nav-item" data-page="before_after">
+          <span class="nav-glyph">◫</span>
+          <span class="nav-label">Before vs After</span>
+        </button>
+        <button class="nav-item" data-page="run_experiment">
+          <span class="nav-glyph">▷</span>
+          <span class="nav-label">Run Experiment</span>
+          <span class="nav-live-dot hidden" id="nav-live-dot" title="Benchmark running"></span>
+        </button>
+        <button class="nav-item" data-page="output_inspector">
+          <span class="nav-glyph">⟐</span>
+          <span class="nav-label">Output Inspector</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-glyph">▤</span>
+          <span class="nav-label">History &amp; Export</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-section-label">Data Source</div>
+      <div class="source-switcher" role="group" aria-label="Database Source">
+        <button class="source-btn active" data-source="real">
+          <span class="source-dot real"></span>
+          <span>Real Results</span>
+        </button>
+        <button class="source-btn" data-source="synthetic">
+          <span class="source-dot synth"></span>
+          <span>SYNTHETIC</span>
+        </button>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="telemetry-eyebrow">Telemetry Scope</div>
+        <div class="telemetry-row">
+          <span>Active DB</span>
+          <code id="sidebar-db-name">zerotrace.db</code>
+        </div>
+        <div class="telemetry-row">
+          <span>Power Scope</span>
+          <span>NVML GPU-only</span>
+        </div>
+        <div class="telemetry-row">
+          <span>Lock State</span>
+          <span id="sidebar-lock-state" class="status-pill idle">IDLE</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <div>
+            <div class="topbar-eyebrow" id="page-eyebrow">MULTI-BACKEND PARETO FRONTIER · QUALITY GATES</div>
+            <h1 class="topbar-title" id="page-title">Lab Overview &amp; Sweet-Spot Finder</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="top-pill" id="top-db-pill">DB: zerotrace.db</span>
+          <button class="btn-ghost" id="btn-refresh" title="Refresh active view">
+            <span class="refresh-icon">↻</span> Refresh
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Synthetic Warning Banner -->
+        <div class="synthetic-banner hidden" id="synthetic-banner" role="alert">
+          <span class="synth-icon">⚠</span>
+          <div>
+            <strong>SYNTHETIC DEMO DATA — NOT REAL GPU MEASUREMENTS.</strong>
+            <span>Values shown here come from <code>results/SYNTHETIC_fixture.db</code> for UI verification only and never appear in real results views.</span>
+          </div>
+        </div>
+
+        <!-- Scope Strip -->
+        <div class="scope-strip">
+          <span class="mg-pill mg-pill-blue">GPU-ONLY TELEMETRY (NVML)</span>
+          <span class="scope-text">Excludes CPU, RAM, display, storage, and AC wall power. Primary VRAM: NVML device peak.</span>
+          <span class="mg-pill">Sign: negative % = reduction · positive % = increase</span>
+        </div>
+
+        <!-- Dynamic View Root -->
+        <div id="view-root" class="view-root">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <span>Loading ZEROTRACE telemetry…</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+</body>
+</html>

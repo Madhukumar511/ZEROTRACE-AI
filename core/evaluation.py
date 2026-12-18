@@ -7,7 +7,6 @@ import re
 from typing import Any, Sequence
 
 import numpy as np
-from rouge_score import rouge_scorer
 from scipy import stats
 
 import config
@@ -25,9 +24,11 @@ _STOP_CAP_WORDS = {
 _SCORER = None
 
 
-def _get_rouge_scorer() -> rouge_scorer.RougeScorer:
+def _get_rouge_scorer():
     global _SCORER
     if _SCORER is None:
+        from rouge_score import rouge_scorer
+
         _SCORER = rouge_scorer.RougeScorer(
             list(config.ROUGE_METRICS),
             use_stemmer=config.ROUGE_USE_STEMMER,
